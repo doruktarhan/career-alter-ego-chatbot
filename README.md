@@ -411,7 +411,7 @@ This project is open source and available under the [MIT License](LICENSE).
 
 **Doruk Tarhan**
 - Email: [doruktarhan@gmail.com](mailto:doruktarhan@gmail.com)
-- LinkedIn: [linkedin.com/in/doruktarhan](https://linkedin.com/in/doruktarhan)
+- LinkedIn: [linkedin.com/in/doruktarhan](https://www.linkedin.com/in/doruk-tarhan-28285b173/)
 - GitHub: [@doruktarhan](https://github.com/doruktarhan)
 - Live Demo: [Career Chatbot](https://huggingface.co/spaces/doruktarhan6/career-alter-ego)
 
