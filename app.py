@@ -32,7 +32,7 @@ demo = gr.ChatInterface(
     fn=chat_function,
     title="💼 Career Chatbot - Doruk Tarhan",
     description="Ask me anything about Doruk Tarhan's background, experience, skills, or projects!",
-    chatbot=gr.Chatbot(height=500),
+    chatbot=gr.Chatbot(height=500, type="messages"),
     textbox=gr.Textbox(
         placeholder="Ask me about Doruk's experience, skills, or projects...",
         container=False,
@@ -45,9 +45,6 @@ demo = gr.ChatInterface(
         "What are his technical skills?",
         "What's his educational background?",
     ],
-    retry_btn=None,
-    undo_btn=None,
-    clear_btn="Clear Conversation",
 )
 
 # Launch the app

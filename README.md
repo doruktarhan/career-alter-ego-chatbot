@@ -1,3 +1,23 @@
+---
+title: Career Alter Ego - Doruk Tarhan
+emoji: 💼
+colorFrom: blue
+colorTo: purple
+sdk: gradio
+sdk_version: 5.49.1
+python_version: 3.12
+app_file: app.py
+pinned: false
+license: mit
+short_description: AI-powered career assistant using GPT-4o-mini
+tags:
+  - career
+  - ai
+  - openai
+  - resume
+  - chatbot
+---
+
 # 💼 Career Alter Ego Chatbot
 
 > An AI-powered personal career assistant that represents your professional background in conversations
@@ -119,12 +139,21 @@ As a professional showcasing my work to recruiters and potential collaborators, 
 
 2. **Create a virtual environment**
    ```bash
+   # Using uv (recommended - faster installation)
+   uv venv
+   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+
+   # OR using standard Python venv
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
 3. **Install dependencies**
    ```bash
+   # Using uv (recommended)
+   uv pip install -r requirements.txt
+
+   # OR using standard pip
    pip install -r requirements.txt
    ```
 
@@ -358,6 +387,7 @@ python app.py
 
 Planned features for future iterations:
 
+- [ ] **Custom UI Buttons**: Implement gr.Blocks with gr.ClearButton for custom clear/retry/undo functionality
 - [ ] **RAG with Vector Database**: Use ChromaDB or Pinance for semantic search over larger document collections
 - [ ] **Multi-Language Support**: Respond in multiple languages
 - [ ] **Conversation Analytics**: Track common questions and user engagement
@@ -423,6 +453,21 @@ This project is open source and available under the [MIT License](LICENSE).
 - **HuggingFace** for free Spaces hosting
 - **Gradio** for the excellent UI framework
 - The open-source community for inspiring this project
+
+---
+
+## 📝 Recent Updates
+
+**November 2025 - Gradio 5.x Migration**
+- Upgraded to Gradio 5.49.1 for improved stability and performance
+- Removed deprecated button parameters (`retry_btn`, `undo_btn`, `clear_btn`) that were removed in Gradio 5.0
+- Added `type="messages"` to Chatbot component to fix deprecation warnings
+- Switched to simpler `ChatInterface` implementation for better compatibility
+- Documented future enhancement path: custom buttons using `gr.Blocks` with `gr.ClearButton`
+
+**Environment Setup**
+- Added support for `uv` package manager for faster dependency installation
+- Maintained backward compatibility with standard `pip` installation
 
 ---
 

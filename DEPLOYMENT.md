@@ -7,6 +7,46 @@ This guide will help you deploy your Career Chatbot to HuggingFace Spaces.
 1. A HuggingFace account (sign up at https://huggingface.co)
 2. An OpenAI API key (get one at https://platform.openai.com/api-keys)
 3. Your profile documents ready
+4. Python 3.10+ installed locally
+5. `uv` package manager (optional, but recommended for faster installs)
+
+## Local Setup (Before Deployment)
+
+### 1. Set Up Virtual Environment
+
+```bash
+# Using uv (recommended - faster)
+uv venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+
+# OR using standard Python venv
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
+
+### 2. Install Dependencies
+
+```bash
+# Using uv (recommended)
+uv pip install -r requirements.txt
+
+# OR using standard pip
+pip install -r requirements.txt
+```
+
+### 3. Test Locally
+
+```bash
+# Test the agent first
+python test_agent.py
+
+# Then run the Gradio app
+python app.py
+```
+
+Visit `http://localhost:7860` to verify everything works before deploying.
+
+---
 
 ## Step-by-Step Deployment
 
@@ -121,6 +161,14 @@ Once deployed:
 - Check file paths in `config.py`
 - Verify documents are in correct format (PDF, DOCX, TXT)
 - Check build logs for loading errors
+
+### Gradio 5.x Compatibility Issues
+If you encounter errors related to Gradio interface:
+- Ensure you're using Gradio 5.49.1 or higher (specified in `requirements.txt`)
+- **Do NOT use** deprecated button parameters: `retry_btn`, `undo_btn`, `clear_btn` (removed in Gradio 5.0)
+- Add `type="messages"` to Chatbot component to avoid deprecation warnings
+- The current implementation uses simple `ChatInterface` for maximum compatibility
+- For custom buttons in the future, use `gr.Blocks` with `gr.ClearButton` instead
 
 ## Cost Considerations
 

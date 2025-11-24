@@ -182,7 +182,7 @@ Tool calling loop with max iterations prevents infinite loops while allowing mul
 
 ---
 
-### 6. Gradio Interface (`app/gradio_app.py`)
+### 6. Gradio Interface (`app.py`)
 **Purpose**: Web-based chat UI for users
 
 **Responsibilities**:
@@ -192,13 +192,19 @@ Tool calling loop with max iterations prevents infinite loops while allowing mul
 - Manage conversation history
 
 **UI Components**:
-- Chat interface with message history
+- Chat interface with message history (using `gr.Chatbot` with `type="messages"`)
 - Input textbox
 - Example prompts
 - Title and description
 
-**Design Decision**: 
-Separate app folder keeps UI code isolated. Makes it easy to swap Gradio for another framework (Streamlit, Flask, etc.) without touching core logic.
+**Implementation Details**:
+- Uses `gr.ChatInterface` for simple, stable implementation
+- Compatible with Gradio 5.49.1
+- Removed deprecated parameters: `retry_btn`, `undo_btn`, `clear_btn` (removed in Gradio 5.0)
+- Added `type="messages"` to Chatbot component to prevent deprecation warnings
+
+**Design Decision**:
+Separate app file keeps UI code isolated. Current implementation uses simple ChatInterface (Option 1) for maximum compatibility. Future enhancements can use gr.Blocks with gr.ClearButton for custom buttons (Option 2).
 
 ---
 
@@ -292,16 +298,22 @@ Separate app folder keeps UI code isolated. Makes it easy to swap Gradio for ano
 
 ### Core Dependencies:
 - `openai`: LLM provider
-- `gradio`: Web UI framework
+- `gradio==5.49.1`: Web UI framework
 - `pypdf`: PDF text extraction
+- `python-docx`: DOCX text extraction
 - `python-dotenv`: Environment variable management
 - `requests`: HTTP requests for Pushover
 
 ### Why These Choices:
 - **OpenAI**: Well-documented, reliable tool calling
-- **Gradio**: Fast prototyping, HuggingFace integration
+- **Gradio 5.49.1**: Fast prototyping, HuggingFace integration, improved stability
 - **pypdf**: Lightweight, good for simple PDFs
+- **python-docx**: Standard for DOCX parsing
 - **python-dotenv**: Standard for config management
+
+### Development Tools:
+- **uv**: Fast Python package installer (optional, but recommended)
+- Standard pip also supported for compatibility
 
 ---
 
@@ -322,6 +334,22 @@ Separate app folder keeps UI code isolated. Makes it easy to swap Gradio for ano
 ---
 
 ## Future Architecture Changes
+
+### When Adding Custom UI Buttons (Option 2):
+```
+Modify: app.py
+    - Replace gr.ChatInterface with gr.Blocks
+    - Add gr.ClearButton for custom clear functionality
+    - Optionally add custom retry/undo buttons
+    - Maintain message history management
+
+Example implementation:
+with gr.Blocks() as demo:
+    chatbot = gr.Chatbot(type="messages", height=500)
+    msg = gr.Textbox(placeholder="Ask me...")
+    clear = gr.ClearButton([msg, chatbot])
+    msg.submit(chat_function, [msg, chatbot], [msg, chatbot])
+```
 
 ### When Adding RAG:
 ```
@@ -365,5 +393,28 @@ Add Tool: query_analytics
 
 ---
 
-*Last Updated: 23 October 2025*
+## Recent Architecture Updates
+
+### November 2025 - Gradio 5.x Migration
+
+**Changes Made:**
+- Updated from Gradio 4.x to Gradio 5.49.1
+- Removed deprecated button parameters from ChatInterface implementation
+- Added `type="messages"` parameter to Chatbot component
+- Simplified interface using gr.ChatInterface for better compatibility
+
+**Impact:**
+- Improved stability and compatibility with latest Gradio version
+- Cleaner, more maintainable UI code
+- Better alignment with Gradio best practices
+- Foundation for future custom button implementation using gr.Blocks
+
+**Breaking Changes from Gradio 4.x:**
+- `retry_btn`, `undo_btn`, `clear_btn` parameters no longer supported in ChatInterface
+- Chatbot component requires `type="messages"` to avoid deprecation warnings
+- Alternative: Use gr.Blocks with gr.ClearButton for custom button functionality
+
+---
+
+*Last Updated: November 2025*
 *Architect: Doruk Tarhan*
